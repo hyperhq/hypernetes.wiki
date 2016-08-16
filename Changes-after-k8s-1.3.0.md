@@ -7,11 +7,11 @@ Changes after rebase to kubernetes 1.3.0
 
 Hypernetes currently use hyperhq/cadvisor@8035669, but in `Godeps/Godeps.json`, k8s 1.3 specified google/cadvisor@4dbefc9. Here's how we build Godeps vendor:
 
-- godep restore
-- checkout $GOPATH/cadvisor into hyperhq/cadvisor@8035669, code & test
-- godep save ./...
+- `godep restore`
+- checkout `$GOPATH/src/github.com/google/cadvisor` into `hyperhq/cadvisor@8035669`, code & test
+- `godep save ./...`
 - make sure cadvisor in `Godeps/Godeps.json` has been changed to `8035669`
-- copy all files in $GOPATH/cadvisor, exclude `*_test.go`, `docs` to vendor/cadvisor
+- copy all files in `$GOPATH/src/github.com/google/cadvisor`, exclude `*_test.go`, `docs` to vendor/cadvisor
 
 Done
 
